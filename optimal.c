@@ -49,12 +49,12 @@ int main()
                 for (k = i + 1; k < n; k++)
                 {
                     if (frames[j] == pages[k])
-                    { // ✅ fixed
+                    {
                         found = 1;
 
                         if (k > farthest)
                         {
-                            farthest = k; // ✅ fixed
+                            farthest = k; 
                             pos = j;
                         }
                         break;
@@ -68,7 +68,7 @@ int main()
                 }
             }
 
-            frames[pos] = pages[i]; // ✅ inside
+            frames[pos] = pages[i];
             pagefaults++;
         }
 
