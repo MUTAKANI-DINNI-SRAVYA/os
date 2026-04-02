@@ -12,7 +12,7 @@ pthread_mutex_t mutex;
 
 void philosopher(int i)
 {
-    printf("philosopher %d is thinking\n", i); // ✅ fixed
+    printf("philosopher %d is thinking\n", i); 
 }
 
 void take_fork(int i)
@@ -21,11 +21,9 @@ void take_fork(int i)
 
     state[i] = HUNGRY;
     printf("philosopher %d is hungry\n", i);
-
-    // ✅ fixed condition
     if (state[(i + 4) % N] != EATING && state[(i + 1) % N] != EATING)
     {
-        state[i] = EATING; // ✅ added
+        state[i] = EATING; 
         printf("philosopher %d is eating\n", i);
     }
 
@@ -65,7 +63,7 @@ int main()
     for (i = 0; i < N; i++)
     {
         a[i] = i;
-        pthread_create(&t[i], NULL, process, &a[i]); // ✅ fixed
+        pthread_create(&t[i], NULL, process, &a[i]); 
     }
 
     for (i = 0; i < N; i++)
